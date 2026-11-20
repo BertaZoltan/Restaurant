@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="Restaurant.Console/Restaurant.Console.csproj" />
   <Project Path="Restaurant.DataAccess/Restaurant.DataAccess.csproj" />
+  <Project Path="Restaurant.Shared/Restaurant.Shared.csproj" Id="3fab7cf8-e137-489b-b305-b6499f35ac9e" />
+  <Project Path="Restaurant.WebApi/Restaurant.WebApi.csproj" Id="7cc7ce0d-3516-41f4-aea5-f279627fd455" />
 </Solution>

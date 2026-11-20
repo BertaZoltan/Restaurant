@@ -13,6 +13,7 @@ namespace Restaurant.DataAccess.Models
         public string Name { get; set; } = null!;
 
         public string TableCode { get; set; } = null!;
+        public DateTime? DeletedAt { get; set; }
         public virtual ICollection<TableSession> Sessions { get; set; } = [];
     }
 }

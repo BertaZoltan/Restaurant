@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Restaurant.Shared.Models
+{
+    public class MenuItemResponseDto
+    {
+        public int Id { get; set; }
+
+        public string Name { get; set; } = null!;
+
+        public string Description { get; set; } = null!;
+
+        public int Price { get; set; }
+
+        public bool IsAvailable { get; set; }
+
+        public string CategoryName { get; set; } = null!;
+    }
+}

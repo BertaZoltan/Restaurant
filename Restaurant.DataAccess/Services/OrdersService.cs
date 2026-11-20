@@ -21,6 +21,12 @@ namespace Restaurant.DataAccess.Services
             order.CreatedAt = DateTime.UtcNow;
             order.Status = OrderStatus.Submitted;
 
+            foreach(var orderItem in order.OrderItems)
+            {
+                var menuItem = _context.MenuItems.FirstOrDefault(m => m.Id == orderItem.MenuItemId);
+                orderItem.UnitPrice = menuItem.Price;
+            }
+
             try
             {
                 await _context.Orders.AddAsync(order);
@@ -36,9 +42,31 @@ namespace Restaurant.DataAccess.Services
         {
             var order = await GetOrderByIdAsync(id);
 
+            var isValidTransition = (order.Status, newStatus) switch
+            {
+                (OrderStatus.Submitted, OrderStatus.Accepted) => true,
+                (OrderStatus.Accepted, OrderStatus.Ready) => true,
+                (OrderStatus.Ready, OrderStatus.Served) => true,
+                _ => false
+            };
+
+            if (!isValidTransition)
+            {
+                throw new InvalidOperationException($"Cannot transition order status from '{order.Status}' to '{newStatus}'.");
+            }
+
             order.Status = newStatus;
 
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new SaveFailedException("Failed to modify order status.", ex);
+            }
+
+
         }
 
         public async Task<IReadOnlyCollection<Order>> GetAllOrdersAsync()
@@ -50,7 +78,8 @@ namespace Restaurant.DataAccess.Services
 
         public async Task<Order> GetOrderByIdAsync(int id)
         {
-            var order = await _context.Orders.FirstOrDefaultAsync(o => o.Id == id);
+            var order = await _context.Orders.Include(o => o.TableSession).ThenInclude(ts => ts.Table)
+                                                .Include(o => o.OrderItems).ThenInclude(oi => oi.MenuItem).FirstOrDefaultAsync(o => o.Id == id);
 
             if(order is null)
             {

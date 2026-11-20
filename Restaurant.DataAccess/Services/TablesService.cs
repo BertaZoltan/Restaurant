@@ -49,20 +49,29 @@ namespace Restaurant.DataAccess.Services
         {
             var table = await GetTableByIdAsync(id);
 
+            var hasOpenSession = await _context.TableSessions
+                .AnyAsync(ts => ts.TableId == id && !ts.ClosedAt.HasValue);
+
+            if (hasOpenSession)
+            {
+                throw new InvalidOperationException("Cannot delete a table with an active open session.");
+            }
+
+            table.DeletedAt = DateTime.UtcNow;
+
             try
             {
-                _context.Tables.Remove(table);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateException ex)
             {
-                throw new SaveFailedException("Cannot delete this table because it has existing sessions and order history.", ex);
+                throw new SaveFailedException("Failed to delete table.", ex);
             }
         }
 
         public async Task<IReadOnlyCollection<Table>> GetAllTablesAsync()
         {
-            return await _context.Tables.ToListAsync();
+            return await _context.Tables.Where(t => !t.DeletedAt.HasValue).ToListAsync();
         }
 
         public async Task<TableSession> GetCurrentTableSessionByTableIdAsync(int id)
@@ -79,7 +88,7 @@ namespace Restaurant.DataAccess.Services
 
         public async Task<Table> GetTableByIdAsync(int id)
         {
-            var table = await _context.Tables.FirstOrDefaultAsync(t => t.Id == id);
+            var table = await _context.Tables.FirstOrDefaultAsync(t => t.Id == id && !t.DeletedAt.HasValue);
 
             if (table is null)
             {
@@ -91,7 +100,7 @@ namespace Restaurant.DataAccess.Services
 
         public async Task<Table> GetTableByTableCodeAsync(string tableCode)
         {
-            var table = await _context.Tables.FirstOrDefaultAsync(t => t.TableCode == tableCode);
+            var table = await _context.Tables.FirstOrDefaultAsync(t => t.TableCode == tableCode && !t.DeletedAt.HasValue);
 
             if (table is null)
             {
