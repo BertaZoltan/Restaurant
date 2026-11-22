@@ -1,4 +1,5 @@
 ﻿using MapsterMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Restaurant.DataAccess.Models;
@@ -39,6 +40,11 @@ namespace Restaurant.WebApi.Controllers
         [HttpGet]
         public async Task<IActionResult> GetMenuItems([FromQuery] string? category = null, [FromQuery] bool onlyAvailable = true)
         {
+            if (!onlyAvailable && User.Identity?.IsAuthenticated != true)
+            {
+                onlyAvailable = true;
+            }
+
             var menuItems = await _menuItemsService.GetAvailableMenuItemsAsync(category);
             if (!onlyAvailable)
             {
@@ -50,6 +56,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> CreateMenuItem([FromBody] MenuItemRequestDto menuItemRequestDto)
         {
             var menuItem = _mapper.Map<MenuItem>(menuItemRequestDto);
@@ -63,6 +70,7 @@ namespace Restaurant.WebApi.Controllers
 
         [HttpPut]
         [Route("{id}")]
+        [Authorize]
         public async Task<IActionResult> UpdateMenuItem([FromRoute] int id, [FromBody] MenuItemRequestDto menuItemRequestDto)
         {
             var menuItem = _mapper.Map<MenuItem>(menuItemRequestDto);
@@ -78,6 +86,7 @@ namespace Restaurant.WebApi.Controllers
 
         [HttpDelete]
         [Route("{id}")]
+        [Authorize]
         public async Task<IActionResult> DeleteMenuItem([FromRoute] int id)
         {
             await _menuItemsService.DeleteAsync(id);

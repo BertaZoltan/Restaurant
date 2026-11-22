@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Restaurant.DataAccess.Models;
 using System;
 using System.Collections.Generic;
@@ -8,11 +9,16 @@ namespace Restaurant.DataAccess
 {
     public class DbInitializer
     {
-        public static void Initialize(RestaurantDbContext context)
+        public static void Initialize(RestaurantDbContext context, UserManager<User>? userManager = null)
         {
             context.Database.Migrate();
 
-            if(!context.Tables.Any())
+            if (userManager != null)
+            {
+                SeedUsersAsync(userManager).Wait();
+            }
+
+            if (!context.Tables.Any())
             {
                 Table[] tables = [
 
@@ -42,7 +48,7 @@ namespace Restaurant.DataAccess
                 context.Tables.AddRange(tables);
             }
 
-            if(!context.Categories.Any() && !context.MenuItems.Any())
+            if (!context.Categories.Any() && !context.MenuItems.Any())
             {
                 var soups = new Category { Name = "Levesek" };
                 var mains = new Category { Name = "Főételek" };
@@ -141,8 +147,29 @@ namespace Restaurant.DataAccess
 
                 context.SaveChanges();
             }
+        }
 
-            
+        private static async Task SeedUsersAsync(UserManager<User> userManager)
+        {
+            var staffAccounts = new List<(string Email, string Name, string Password)>
+            {
+                ("staff1@restaurant.hu", "Kovács Anna", "Staff@123"),
+                ("staff2@restaurant.hu", "Nagy Péter", "Staff@123")
+            };
+
+            foreach (var (email, name, password) in staffAccounts)
+            {
+                if (await userManager.FindByEmailAsync(email) is null)
+                {
+                    var user = new User
+                    {
+                        UserName = email,
+                        Email = email,
+                        Name = name
+                    };
+                    await userManager.CreateAsync(user, password);
+                }
+            }
         }
 
     }

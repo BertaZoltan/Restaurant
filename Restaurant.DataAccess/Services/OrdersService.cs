@@ -23,7 +23,13 @@ namespace Restaurant.DataAccess.Services
 
             foreach(var orderItem in order.OrderItems)
             {
-                var menuItem = _context.MenuItems.FirstOrDefault(m => m.Id == orderItem.MenuItemId);
+                var menuItem = await _context.MenuItems.FirstOrDefaultAsync(m => m.Id == orderItem.MenuItemId);
+
+                if (menuItem is null)
+                {
+                    throw new EntityNotFoundException($"MenuItem with id {orderItem.MenuItemId} was not found.");
+                }
+
                 orderItem.UnitPrice = menuItem.Price;
             }
 

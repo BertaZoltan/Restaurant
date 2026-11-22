@@ -1,7 +1,12 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 using Restaurant.DataAccess;
+using Restaurant.DataAccess.Config;
+using Restaurant.DataAccess.Models;
 using Restaurant.WebApi.Infrastructure;
+using System.Text;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,13 +40,13 @@ builder.Services.AddOpenApi("v1", options =>
         document.Info.Description = "Restaurant API";
         return Task.CompletedTask;
     });
-    //options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
 });
 
 builder.Services.AddDataAccess(builder.Configuration);
-//builder.Services.AddAuthorization();
+builder.Services.AddAuthorization();
 
-/*var jwtSection = builder.Configuration.GetSection("JwtSettings");
+var jwtSection = builder.Configuration.GetSection("JwtSettings");
 var jwtSettings = jwtSection.Get<JwtSettings>() ?? throw new ArgumentNullException(nameof(JwtSettings));
 builder.Services.Configure<JwtSettings>(jwtSection);
 
@@ -52,16 +57,18 @@ builder.Services.AddAuthentication(options =>
     options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
 }).AddJwtBearer(options =>
 {
-    options.TokenValidationParameters = new TokenValidationParameters()
+    options.TokenValidationParameters = new TokenValidationParameters
     {
         ValidAudience = jwtSettings.Audience,
         ValidIssuer = jwtSettings.Issuer,
         ClockSkew = TimeSpan.Zero,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.SecretKey))
     };
-});*/
+});
 
 builder.Services.AddMapster();
+
+
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ExceptionToProblemDetailsHandler>();
@@ -79,6 +86,16 @@ builder.Services.AddExceptionHandler<ExceptionToProblemDetailsHandler>();
         });
 });*/
 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
 
 app.UseExceptionHandler();
@@ -93,7 +110,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseCors();
 
 app.MapControllers();
 
@@ -111,7 +131,8 @@ if (!builder.Environment.IsEnvironment("IntegrationTest"))
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<UserRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();*/
 
-    DbInitializer.Initialize(context);
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+    DbInitializer.Initialize(context, userManager);
 }
 
-app.Run();
+await app.RunAsync();

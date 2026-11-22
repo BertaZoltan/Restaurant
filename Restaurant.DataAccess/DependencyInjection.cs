@@ -1,10 +1,12 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Restaurant.DataAccess.Models;
+using Restaurant.DataAccess.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Microsoft.EntityFrameworkCore;
-using Restaurant.DataAccess.Services;
 
 namespace Restaurant.DataAccess
 {
@@ -18,16 +20,22 @@ namespace Restaurant.DataAccess
                 .UseLazyLoadingProxies()
             );
 
-            /*services.AddScoped<IMoviesService, MoviesService>();
-            services.AddScoped<IRoomsService, RoomsService>();
-            services.AddScoped<IScreeningsService, ScreeningsService>();
-            services.AddScoped<IReservationsService, ReservationsService>();
-            services.AddScoped<IUsersService, UsersService>();*/
-
             services.AddScoped<IMenuItemsService, MenuItemsService>();
             services.AddScoped<IOrdersService, OrdersService>();
             services.AddScoped<ITablesService, TablesService>();
+            services.AddScoped<IUsersService, UsersService>();
 
+            services.AddIdentity<User, UserRole>(options =>
+            {
+                options.Password.RequiredLength = 6;
+
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.AllowedForNewUsers = true;
+                options.User.RequireUniqueEmail = true;
+            })
+           .AddEntityFrameworkStores<RestaurantDbContext>()
+           .AddDefaultTokenProviders();
 
 
             return services;

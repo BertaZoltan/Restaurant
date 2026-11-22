@@ -56,16 +56,10 @@ namespace Restaurant.WebApi.Infrastructure
                 .Map(dest => dest.MenuItemName, src => src.MenuItem.Name);
 
 
-        }
+            config.NewConfig<User, UserResponseDto>()
+                .Ignore(dest => dest.AuthToken);
 
-        /*private static ICollection<Seat> ResolveSeats(ReservationRequestDto source)
-        {
-            return source.Seats.Select(s => new Seat
-            {
-                ScreeningId = (int)source.ScreeningId,
-                Position = new SeatPosition(s.Row, s.Column),
-                Status = SeatStatus.Reserved
-            }).ToList();
-        }*/
+
+        }
     }
 }

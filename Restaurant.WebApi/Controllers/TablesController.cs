@@ -1,4 +1,5 @@
 ﻿using MapsterMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Restaurant.DataAccess.Models;
@@ -21,6 +22,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> GetAllTables()
         {
             var tables = await _tablesService.GetAllTablesAsync();
@@ -30,6 +32,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize]
         public async Task<IActionResult> GetTableById([FromRoute] int id)
         {
             var table = await _tablesService.GetTableByIdAsync(id);
@@ -48,6 +51,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpGet("{id}/sessions")]
+        [Authorize]
         public async Task<IActionResult> GetTableSessions([FromRoute] int id)
         {
             var sessions = await _tablesService.GetTableSessionsByTableAsync(id);
@@ -66,6 +70,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> CreateTable([FromBody] TableRequestDto tableRequestDto)
         {
             var table = _mapper.Map<Table>(tableRequestDto);
@@ -79,6 +84,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpPost("{id}/open")]
+        [Authorize]
         public async Task<IActionResult> OpenTable([FromRoute] int id)
         {
             await _tablesService.OpenTableAsync(id);
@@ -90,6 +96,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpPost("{id}/close")]
+        [Authorize]
         public async Task<IActionResult> CloseTable([FromRoute] int id)
         {
             await _tablesService.CloseTableAsync(id);
@@ -97,6 +104,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<IActionResult> UpdateTable([FromRoute] int id, [FromBody] TableRequestDto tableRequestDto)
         {
             var table = _mapper.Map<Table>(tableRequestDto);
@@ -111,6 +119,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize]
         public async Task<IActionResult> DeleteTable([FromRoute] int id)
         {
             await _tablesService.DeleteAsync(id);

@@ -1,4 +1,5 @@
 ﻿using MapsterMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Restaurant.DataAccess.Models;
@@ -22,6 +23,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> GetAllOrders()
         {
             var orders = await _ordersService.GetAllOrdersAsync();
@@ -53,6 +55,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpPost("{id}/reject")]
+        [Authorize]
         public async Task<IActionResult> RejectOrder([FromRoute] int id, [FromBody] string reason)
         {
             await _ordersService.RejectOrderAsync(id, reason);
@@ -64,6 +67,7 @@ namespace Restaurant.WebApi.Controllers
         }
 
         [HttpPatch("{id}/status")]
+        [Authorize]
         public async Task<IActionResult> ChangeOrderStatus([FromRoute] int id, [FromBody] OrderStatus newStatus)
         {
             await _ordersService.ChangeOrderStatusAsync(id, newStatus);
