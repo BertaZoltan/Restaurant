@@ -35,9 +35,16 @@ builder.Services.AddOpenApi("v1", options =>
 {
     options.AddDocumentTransformer((document, context, cancellationToken) =>
     {
-        document.Info.Title = "Restaurant API";
+        document.Info.Title = "Restaurant management API";
         document.Info.Version = "v1";
-        document.Info.Description = "Restaurant API";
+        document.Info.Description = """
+            Éttermi rendeléskezelő és asztali munkamenet-nyilvántartó REST API.
+
+            ### Jogosultsági szintek
+            * Nyilvános végpontok: Étlap és kategóriák lekérdezése, csatlakozás asztalhoz asztalkód alapján, rendelés leadása, valamint az aktuális munkamenet és rendelések állapotának követése.
+            * Védett végpontok: Asztalok kezelése és nyitása/zárása, étlap tételek szerkesztése, valamint rendelések elfogadása, elutasítása és állapotváltása.
+
+            """;
         return Task.CompletedTask;
     });
     options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();

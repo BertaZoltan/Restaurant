@@ -4,6 +4,10 @@ using Restaurant.DataAccess.Exceptions;
 
 namespace Restaurant.WebApi.Infrastructure
 {
+
+    /// <summary>
+    /// Globális kivételkezelő, amely az üzleti logikai és validációs kivételeket szabványos RFC 7807 <see cref="ProblemDetails"/> HTTP válaszokká alakítja.
+    /// </summary>
     public class ExceptionToProblemDetailsHandler : IExceptionHandler
     {
         private readonly IProblemDetailsService _problemDetailsService;

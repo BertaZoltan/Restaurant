@@ -10,7 +10,7 @@ namespace Restaurant.DataAccess.Models
         [Key]
         public int Id { get; set; }
 
-        public required string Name { get; set; }
+        public string Name { get; set; } = null!;
 
         public virtual ICollection<MenuItem> MenuItems { get; set; } = [];
     }

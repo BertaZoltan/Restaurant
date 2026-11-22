@@ -4,6 +4,9 @@ using Restaurant.Shared.Models;
 
 namespace Restaurant.WebApi.Infrastructure
 {
+    /// <summary>
+    /// A Mapster mapping szabályait definiáló regisztrációs osztály.
+    /// </summary>
     public class MappingRegister : IRegister
     {
         /// <summary>

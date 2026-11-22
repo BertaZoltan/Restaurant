@@ -24,6 +24,7 @@ namespace Restaurant.DataAccess
             services.AddScoped<IOrdersService, OrdersService>();
             services.AddScoped<ITablesService, TablesService>();
             services.AddScoped<IUsersService, UsersService>();
+            services.AddScoped<ICategoriesService, CategoriesService>();
 
             services.AddIdentity<User, UserRole>(options =>
             {
