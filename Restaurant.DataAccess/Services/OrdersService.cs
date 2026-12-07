@@ -23,6 +23,11 @@ namespace Restaurant.DataAccess.Services
 
             foreach(var orderItem in order.OrderItems)
             {
+                if (orderItem.Quantity < 1 || orderItem.Quantity > 20)
+                {
+                    throw new InvalidOperationException("Quantity must be between 1 and 20.");
+                }
+
                 var menuItem = await _context.MenuItems.FirstOrDefaultAsync(m => m.Id == orderItem.MenuItemId);
 
                 if (menuItem is null)

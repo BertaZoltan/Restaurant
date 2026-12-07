@@ -10,6 +10,6 @@ namespace Restaurant.DataAccess.Models
     {
         [MaxLength(255)]
         public string Name { get; set; } = null!;
-        public Guid? RefreshToken { get; set; }
+        //public Guid? RefreshToken { get; set; }
     }
 }

@@ -1,0 +1,15 @@
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\bin\Debug\net10.0\Restaurant.DataAccess.deps.json
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\bin\Debug\net10.0\Restaurant.DataAccess.runtimeconfig.json
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\bin\Debug\net10.0\Restaurant.DataAccess.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\bin\Debug\net10.0\Restaurant.DataAccess.pdb
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.csproj.AssemblyReference.cache
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.AssemblyInfoInputs.cache
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.AssemblyInfo.cs
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.csproj.CoreCompileInputs.cache
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\refint\Restaurant.DataAccess.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.pdb
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaurant.DataAccess.genruntimeconfig.cache
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\ref\Restaurant.DataAccess.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.DataAccess\obj\Debug\net10.0\Restaura.764A05EE.Up2Date
