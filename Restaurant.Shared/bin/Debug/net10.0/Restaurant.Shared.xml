@@ -1,0 +1,355 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Restaurant.Shared</name>
+    </assembly>
+    <members>
+        <member name="T:Restaurant.Shared.Models.CategoryResponseDto">
+            <summary>
+            Étlap kategóriát reprezentáló válasz DTO.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.CategoryResponseDto.Id">
+            <summary>
+            A kategória egyedi azonosítója.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.CategoryResponseDto.Name">
+            <summary>
+            A kategória megjelenítendő neve.
+            </summary>
+            
+        </member>
+        <member name="T:Restaurant.Shared.Models.MenuItemRequestDto">
+            <summary>
+            Étlap tétel létrehozásához és módosításához használt kérés DTO.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemRequestDto.CategoryId">
+            <summary>
+            Annak az étlap kategóriának az egyedi azonosítója, amelybe a tétel tartozik.
+            </summary>
+            <example>2</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemRequestDto.Name">
+            <summary>
+            Az étel vagy ital neve.
+            </summary>
+            <example>Rántott csirkemell hasábburgonyával</example>
+            
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemRequestDto.Description">
+            <summary>
+            Az étel vagy ital rövid leírása.
+            </summary>
+            <example>Frissen sült, ropogós bundás csirkemell filé fűszeres hasábburgonyával.</example>
+            
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemRequestDto.Price">
+            <summary>
+            A tétel egységára forintban (pozitív egész szám).
+            </summary>
+            <example>3690</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemRequestDto.IsAvailable">
+            <summary>
+            Jelzi, hogy a tétel jelenleg elérhető és rendelhető-e az étlapon.
+            </summary>
+            <example>true</example>
+        </member>
+        <member name="T:Restaurant.Shared.Models.MenuItemResponseDto">
+            <summary>
+            Étlap tételt reprezentáló válasz DTO.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemResponseDto.Id">
+            <summary>
+            Az étlap tétel egyedi azonosítója.
+            </summary>
+            <example>3</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemResponseDto.Name">
+            <summary>
+            Az étel vagy ital neve.
+            </summary>
+            <example>Rántott csirkemell hasábburgonyával</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemResponseDto.Description">
+            <summary>
+            Az étel vagy ital rövid leírása.
+            </summary>
+            <example>Frissen sült, ropogós bundás csirkemell filé fűszeres hasábburgonyával.</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemResponseDto.Price">
+            <summary>
+            A tétel egységára forintban.
+            </summary>
+            <example>3690</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemResponseDto.IsAvailable">
+            <summary>
+            Jelzi, hogy a tétel jelenleg elérhető és rendelhető-e az étlapon.
+            </summary>
+            <example>true</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.MenuItemResponseDto.CategoryName">
+            <summary>
+            Annak az étlap kategóriának a neve, amelybe a tétel tartozik.
+            </summary>
+            <example>Főételek</example>
+        </member>
+        <member name="T:Restaurant.Shared.Models.OrderItemRequestDto">
+            <summary>
+            Egy rendelési tétel létrehozásához használt kérés (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemRequestDto.MenuItemId">
+            <summary>
+            A megrendelni kívánt étlap tétel egyedi azonosítója.
+            </summary>
+            <example>3</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemRequestDto.Quantity">
+            <summary>
+            A rendelt adagok mennyisége (legalább 1, legfeljebb 20).
+            </summary>
+            <example>2</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemRequestDto.Note">
+            <summary>
+            A tételhez fűzött opcionális egyedi megjegyzés vagy kérés a konyha felé.
+            </summary>
+            <example>Hagyma nélkül kérem</example>
+        </member>
+        <member name="T:Restaurant.Shared.Models.OrderItemResponseDto">
+            <summary>
+            Egy leadott rendeléshez tartozó tételt reprezentáló válasz (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemResponseDto.Id">
+            <summary>
+            A rendelési tétel egyedi azonosítója.
+            </summary>
+            <example>12</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemResponseDto.MenuItemId">
+            <summary>
+            A megrendelt étlap tétel egyedi azonosítója.
+            </summary>
+            <example>3</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemResponseDto.MenuItemName">
+            <summary>
+            A megrendelt étlap tétel neve.
+            </summary>
+            <example>Rántott csirkemell hasábburgonyával</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemResponseDto.Quantity">
+            <summary>
+            A rendelt adagok mennyisége.
+            </summary>
+            <example>2</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemResponseDto.UnitPrice">
+            <summary>
+            A tétel rögzített egységára forintban.
+            </summary>
+            <example>3690</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderItemResponseDto.Note">
+            <summary>
+            A tételhez fűzött opcionális egyedi megjegyzés a konyha felé.
+            </summary>
+            <example>Hagyma nélkül kérem</example>
+        </member>
+        <member name="T:Restaurant.Shared.Models.OrderRequestDto">
+            <summary>
+            Új rendelés leadásához használt kérés (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderRequestDto.TableSessionId">
+            <summary>
+            Annak a nyitott asztali munkamenetnek az egyedi azonosítója, amelyhez a rendelést leadják.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderRequestDto.OrderItems">
+            <summary>
+            A rendelésben szereplő tételek és mennyiségek listája.
+            </summary>
+        </member>
+        <member name="T:Restaurant.Shared.Models.OrderResponseDto">
+            <summary>
+            Egy leadott rendelést reprezentáló válasz (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderResponseDto.Id">
+            <summary>
+            A rendelés egyedi azonosítója.
+            </summary>
+            <example>5</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderResponseDto.TableSessionId">
+            <summary>
+            Annak az asztali munkamenetnek az azonosítója, amelyhez a rendelés tartozik.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderResponseDto.TableName">
+            <summary>
+            Annak az asztalnak a neve, amelyről a rendelést leadták.
+            </summary>
+            <example>1-es asztal</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderResponseDto.CreatedAt">
+            <summary>
+            A rendelés leadásának pontos időpontja.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderResponseDto.Status">
+            <summary>
+            A rendelés aktuális állapota.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderResponseDto.RejectionReason">
+            <summary>
+            A rendelés elutasításának indoklása, amennyiben a személyzet elutasította azt.
+            </summary>
+            <example>Az egyik kiválasztott tétel alapanyaga elfogyott.</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.OrderResponseDto.OrderItems">
+            <summary>
+            A rendelésben szereplő tételek listája.
+            </summary>
+        </member>
+        <member name="T:Restaurant.Shared.Models.TableRequestDto">
+            <summary>
+            Asztal létrehozásához és módosításához használt kérés (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableRequestDto.Name">
+            <summary>
+            Az asztal egyedi neve.
+            </summary>
+            <example>1-es asztal</example>
+            
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableRequestDto.TableCode">
+            <summary>
+            Az asztalhoz tartozó azonosító.
+            </summary>
+            <example>TBL94X</example>
+        </member>
+        <member name="T:Restaurant.Shared.Models.TableResponseDto">
+            <summary>
+            Egy éttermi asztalt reprezentáló válasz (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableResponseDto.Id">
+            <summary>
+            Az asztal egyedi azonosítója.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableResponseDto.Name">
+            <summary>
+            Az asztal egyedi neve.
+            </summary>
+            <example>1-es asztal</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableResponseDto.TableCode">
+            <summary>
+            Az asztalhoz tartozó egyedi azonosító.
+            </summary>
+            <example>TBL94X</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableResponseDto.IsOpen">
+            <summary>
+            Jelzi, hogy az asztal jelenleg nyitva van-e.
+            </summary>
+            <example>true</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableResponseDto.CurrentSession">
+            <summary>
+            Az asztal aktuálisan nyitott munkamenetének adatai és rendelései.
+            </summary>
+        </member>
+        <member name="T:Restaurant.Shared.Models.TableSessionResponseDto">
+            <summary>
+            Egy asztali munkamenetet reprezentáló válasz (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableSessionResponseDto.Id">
+            <summary>
+            A munkamenet egyedi azonosítója.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableSessionResponseDto.TableId">
+            <summary>
+            Annak az asztalnak az egyedi azonosítója.
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableSessionResponseDto.OpenedAt">
+            <summary>
+            A munkamenet megnyitásának időpontja.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableSessionResponseDto.ClosedAt">
+            <summary>
+            A munkamenet lezárásának időpontja.
+            </summary>
+            <example>null</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.TableSessionResponseDto.Orders">
+            <summary>
+            A munkamenet során leadott összes rendelés listája.
+            </summary>
+        </member>
+        <member name="T:Restaurant.Shared.Models.UserRequestDto">
+            <summary>
+            Személyzeti felhasználó bejelentkezéséhez használt kérés (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.UserRequestDto.Email">
+            <summary>
+            A személyzeti felhasználó regisztrált e-mail címe.
+            </summary>
+            <example>pincer@etterem.hu</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.UserRequestDto.Password">
+            <summary>
+            A személyzeti felhasználó jelszava.
+            </summary>
+            <example>Jelszo123!</example>
+        </member>
+        <member name="T:Restaurant.Shared.Models.UserResponseDto">
+            <summary>
+            Sikeres bejelentkezést követően visszaadott (DTO).
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.UserResponseDto.Id">
+            <summary>
+            A felhasználó egyedi azonosítója.
+            </summary>
+        </member>
+        <member name="P:Restaurant.Shared.Models.UserResponseDto.Name">
+            <summary>
+            A személyzeti felhasználó neve.
+            </summary>
+            <example>Kovács János</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.UserResponseDto.Email">
+            <summary>
+            A felhasználó regisztrált e-mail címe.
+            </summary>
+            <example>pincer@etterem.hu</example>
+        </member>
+        <member name="P:Restaurant.Shared.Models.UserResponseDto.AuthToken">
+            <summary>
+            A további védett API hívások hitelesítéséhez használt JWT Bearer token.
+            </summary>
+        </member>
+    </members>
+</doc>

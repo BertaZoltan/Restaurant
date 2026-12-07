@@ -1,0 +1,17 @@
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\bin\Debug\net10.0\Restaurant.Shared.deps.json
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\bin\Debug\net10.0\Restaurant.Shared.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\bin\Debug\net10.0\Restaurant.Shared.pdb
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\bin\Debug\net10.0\Restaurant.Shared.xml
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\bin\Debug\net10.0\Restaurant.DataAccess.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\bin\Debug\net10.0\Restaurant.DataAccess.pdb
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.csproj.AssemblyReference.cache
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.AssemblyInfoInputs.cache
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.AssemblyInfo.cs
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.csproj.CoreCompileInputs.cache
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaura.423EAB9C.Up2Date
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\refint\Restaurant.Shared.dll
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.xml
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\Restaurant.Shared.pdb
+C:\Users\berta\Documents\Elte\5\Webalkalmazasok\beadando_1_resz_masolata\w4ff22be80e2dbb3ff579023c3\Restaurant\Restaurant.Shared\obj\Debug\net10.0\ref\Restaurant.Shared.dll

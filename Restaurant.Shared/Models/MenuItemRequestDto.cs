@@ -21,12 +21,16 @@ namespace Restaurant.Shared.Models
         /// Az étel vagy ital neve.
         /// </summary>
         /// <example>Rántott csirkemell hasábburgonyával</example>
+        /// 
+        [MaxLength(150)]
         public string Name { get; set; } = null!;
 
         /// <summary>
         /// Az étel vagy ital rövid leírása.
         /// </summary>
         /// <example>Frissen sült, ropogós bundás csirkemell filé fűszeres hasábburgonyával.</example>
+        /// 
+        [MaxLength(500)]
         public string Description { get; set; } = null!;
 
         /// <summary>

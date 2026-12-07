@@ -1,6 +1,7 @@
 ﻿using Restaurant.DataAccess.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace Restaurant.Shared.Models
@@ -14,6 +15,8 @@ namespace Restaurant.Shared.Models
         /// Az asztal egyedi neve.
         /// </summary>
         /// <example>1-es asztal</example>
+        /// 
+        [MaxLength(100)]
         public string Name { get; set; } = null!;
 
         /// <summary>

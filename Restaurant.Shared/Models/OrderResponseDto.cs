@@ -1,6 +1,7 @@
 ﻿using Restaurant.DataAccess.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
@@ -43,6 +44,7 @@ namespace Restaurant.Shared.Models
         /// A rendelés elutasításának indoklása, amennyiben a személyzet elutasította azt.
         /// </summary>
         /// <example>Az egyik kiválasztott tétel alapanyaga elfogyott.</example>
+        [MaxLength(500)]
         public string? RejectionReason { get; set; }
 
         /// <summary>

@@ -1,6 +1,7 @@
 ﻿using Restaurant.DataAccess.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
@@ -20,6 +21,7 @@ namespace Restaurant.Shared.Models
         /// <summary>
         /// A rendelésben szereplő tételek és mennyiségek listája.
         /// </summary>
+        [MinLength(1, ErrorMessage = "A rendelésnek legalább egy tételt tartalmaznia kell.")]
         public List<OrderItemRequestDto> OrderItems { get; set; } = [];
     }
 }
